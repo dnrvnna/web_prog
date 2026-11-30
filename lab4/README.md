@@ -3,6 +3,8 @@
 Фреймворк: FastAPI, Uvicorn
 Контейнеризация: Docker, Docker Compose
 
+http://localhost:8004/docs
+
 ## Лабораторная 4
 
 ![Два работающих контейнера](screens/1.png)

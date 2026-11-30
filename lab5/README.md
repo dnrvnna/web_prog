@@ -3,6 +3,8 @@
 Фреймворк: FastAPI, Uvicorn
 Контейнеризация: Docker, Docker Compose
 
+http://localhost:8005/docs
+
 ## Лабораторная 5
 
 ![Результат запуска тестов](screens/tests.png)
@@ -27,3 +29,15 @@
 
 Для подавления предупреждений сторонних библиотек настроен файл pytest.ini
 
+
+### Как запустить тесты
+1. Активируйте виртуальное окружение:
+    ```bash
+    python -m venv venv
+    venv\Scripts\activate  # Windows
+2. Установите зависимости:
+    ```bash
+    pip install -r requirements.txt
+3. Запустите тесты с покрытием:
+    ```bash
+    pytest --cov=app tests/

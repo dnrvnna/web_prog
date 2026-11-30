@@ -1,5 +1,7 @@
 **Студент:** Сабирова Альбина
+
 **Группа:** 3МОАИС РБД1
+
 **Стек технологий:** Python, FastAPI, PostgreSQL, SQLAlchemy, Alembic, Docker, Nginx, Pytest.
 
 ## Структура репозитория

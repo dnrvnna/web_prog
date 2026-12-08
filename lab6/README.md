@@ -3,7 +3,20 @@
 Фреймворк: FastAPI, Uvicorn
 Контейнеризация: Docker, Docker Compose
 
-http://localhost:8006/docs
+### Как запустить
+
+1. Выполните из корня репозитория
+
+   ```bash
+   cd lab6
+   cp .env.example .env
+   docker compose up --build -d
+   docker compose exec web alembic upgrade head
+   ```
+
+2. Откройте Swagger по адресу <http://localhost:8006/docs>.
+
+Для остановки выполните `docker compose down` из папки `lab6`.
 
 ## Лабораторная 6
 

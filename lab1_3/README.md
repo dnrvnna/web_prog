@@ -2,7 +2,19 @@
 Язык: Python 3.11
 Фреймворк: FastAPI, Uvicorn
 Контейнеризация: Docker, Docker Compose
-http://localhost:8000/docs
+
+### Как запустить
+
+1. Выполните из корня репозитория
+
+   ```bash
+   cd lab1_3
+   docker compose up --build -d
+   ```
+
+2. Откройте Swagger по адресу <http://localhost:8000/docs>.
+
+Для остановки выполните `docker compose down` из папки `lab1_3`.
 
 ## Лабораторная 1
 Выполненные задачи:

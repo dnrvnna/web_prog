@@ -3,8 +3,36 @@
 Фреймворк: FastAPI, Uvicorn
 Контейнеризация: Docker, Docker Compose
 
-https://localhost/docs
+### Что нужно для запуска
 
+- Docker и Docker Compose.
+- OpenSSL для создания самоподписанного сертификата.
+
+### Как запустить
+
+1. Перейдите в папку лабораторной и создайте `.env` из примера
+
+   ```bash
+   cd lab8
+   cp .env.example .env
+   ```
+
+2. Создайте сертификат и ключ для Nginx
+
+   ```bash
+   openssl req -x509 -nodes -days 365 -newkey rsa:2048 -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost' -keyout nginx/nginx.key -out nginx/nginx.crt
+   ```
+
+3. Запустите контейнеры и примените миграции
+
+   ```bash
+   docker compose up --build -d
+   docker compose exec web alembic upgrade head
+   ```
+
+4. Откройте Swagger по адресу <https://localhost/docs>. Браузер может показать предупреждение о самоподписанном сертификате.
+
+Для остановки выполните `docker compose down` из папки `lab8`.
 
 ## Лабораторная 8
 
@@ -19,6 +47,3 @@ https://localhost/docs
 ### Скриншоты:
 ![Swagger через HTTPS](screens/https.png)
 ![Статус контейнеров](screens/ps.png)
-
-Для запуска HTTPS необходимо сгенерировать self-signed сертификат в папке nginx/ командой:
-`openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout nginx.key -out nginx.crt`
